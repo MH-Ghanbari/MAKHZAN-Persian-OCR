@@ -16,7 +16,7 @@ This repository contains research scripts, not a standalone pretrained OCR produ
 | v1.59 (best exploratory policy) | 273 | 12.09% |
 | v1.59 (nested family selection) | 274 | 12.13% |
 
-All results are from the same repeatedly exposed 43-line development set (five manuscript groups), not an independent test. v1.60 through v1.64 did not improve v1.59. The best v1.59 WER is 182/493 = 36.92%.
+All results are from the same repeatedly exposed 43-line development set (five manuscript groups), not an independent test. v1.60 through v1.65 did not improve v1.59. The best v1.59 WER is 182/493 = 36.92%.
 
 ## Previous experiment: v1.61
 
@@ -30,9 +30,13 @@ All results are from the same repeatedly exposed 43-line development set (five m
 
 [Consensus, phrase retrieval and real OCR confusion channel](v163/README.md) retained the v1.59 baseline. Four ablations did not reduce development CER below 12.09%; the target under 12% requires three fewer character errors.
 
-## Latest experiment: v1.64
+## Previous experiment: v1.64
 
 [Focused deletion recovery](v164/README.md) fine-tuned a word recognizer on 5,389 crops. Inner pair-ranking accuracy improved to 62.14%, but the nested OCR result was 276 errors; v1.59 remains best.
+
+## Latest experiment: v1.65
+
+[Visual retrieval and approximate MBR](v165/README.md) retained the v1.59 baseline. Main recognizer weights were unavailable; no independent test.
 
 ## Reproduction
 

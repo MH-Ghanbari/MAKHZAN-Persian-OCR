@@ -16,7 +16,11 @@ This repository contains research scripts, not a standalone pretrained OCR produ
 | v1.59 (best exploratory policy) | 273 | 12.09% |
 | v1.59 (nested family selection) | 274 | 12.13% |
 
-All results are from the same repeatedly exposed 43-line development set (five manuscript groups), not an independent test. v1.60 did not improve v1.59. The best v1.59 WER is 182/493 = 36.92%.
+All results are from the same repeatedly exposed 43-line development set (five manuscript groups), not an independent test. v1.60 and v1.61 did not improve v1.59. The best v1.59 WER is 182/493 = 36.92%.
+
+## Latest experiment: v1.61
+
+[Lexical retrieval and benefit/harm ranking](v161/README.md) tested 3,828 candidate edits; the nested learned policy retained the baseline (273 errors). v1.59 remains the best exploratory version.
 
 ## Reproduction
 

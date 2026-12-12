@@ -2,7 +2,7 @@
 
 Historical Persian handwritten text recognition, with a focus on Nastaliq and local CPU-based error correction.
 
-The current version (v1.73) combines a character-level visual classifier with a small spatial-attention word recognizer. The system starts from cached line OCR predictions and accepts character edits supported by both correction streams.
+The method combines a character-level visual classifier with a small spatial-attention word recognizer. The system starts from cached line OCR predictions and accepts character edits supported by both correction streams.
 
 ## Results
 
@@ -10,7 +10,7 @@ The development benchmark contains 43 Nastaliq lines from five manuscript groups
 
 | Method | Character errors | CER | Word errors | WER |
 | --- | ---: | ---: | ---: | ---: |
-| Baseline (v1.59) | 273 | 12.090% | 182 | 36.92% |
+| Baseline | 273 | 12.090% | 182 | 36.92% |
 | Local visual correction | 273 | 12.090% | 180 | 36.51% |
 | Spatial-attention correction | 274 | 12.135% | 179 | 36.31% |
 | Nonconflicting union | 275 | 12.179% | 178 | 36.11% |
@@ -70,7 +70,7 @@ ocrwork/
   v173/predictions.json
 ```
 
-The versioned directory names above refer to the private inputs, not separate source-code directories. Recover the inputs from the CPU handoff and v1.72/v1.73 results archives. Only the baseline, two frozen correction streams and reference JSONL are needed for replay.
+The versioned directory names above refer to the private inputs, not separate source-code directories. Recover the inputs from the private CPU handoff and correction-model results archives. Only the baseline, two frozen correction streams and reference JSONL are needed for replay.
 
 ### Replay the recorded experiment
 
@@ -99,8 +99,8 @@ CER is the total character edit distance divided by the total number of referenc
 
 ## Limitations and future work
 
-The upstream line recognizer weights were not available when this version was consolidated. Both modes depend on existing aligned crops and cached baseline predictions. The training mode reruns the auxiliary neural and statistical models, but does not perform new end-to-end OCR of arbitrary manuscript images. Some validation crops use reference-guided alignment. The earlier baseline was developed on the same exposed development set.
+The upstream line recognizer weights were not available when the experiments were conducted. Both modes depend on existing aligned crops and cached baseline predictions. The training mode reruns the auxiliary neural and statistical models, but does not perform new end-to-end OCR of arbitrary manuscript images. Some validation crops use reference-guided alignment. The earlier baseline was developed on the same exposed development set.
 
 The next steps are to recover or replace the upstream recognizer, evaluate on unseen manuscript groups, and investigate GPU-assisted training of a complete visual recognizer. A final held-out evaluation is needed before making generalization claims.
 
-Earlier experiments and negative results are retained in the [archive branch](https://github.com/MH-Ghanbari/MAKHZAN-Persian-OCR/tree/archive/pre-cleanup-v173) and [v1.73 experiment branch](https://github.com/MH-Ghanbari/MAKHZAN-Persian-OCR/tree/experiment/v173-spatial-attention).
+Earlier experiments and negative results are retained in the [archive branch](https://github.com/MH-Ghanbari/MAKHZAN-Persian-OCR/tree/archive/pre-cleanup-v173) and [spatial-attention experiment branch](https://github.com/MH-Ghanbari/MAKHZAN-Persian-OCR/tree/experiment/v173-spatial-attention).

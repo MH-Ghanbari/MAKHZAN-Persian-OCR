@@ -40,7 +40,7 @@ def run(root,out):
                     if uni[joined]>=2: candidates.add(joined)
                 for v in sorted(candidates):
                     if v==raw: continue
-                    dest=v.split(); size=L.distance(raw,v); l,u=spans[j].start(),spans[j+k-1].end(); s=norm(a[:l]+v+a[u:])
+                    dest=v.split(); size=L.distance(raw,v); l,u=spans[j].start(),spans[j+k-1].end(); s=norm(a[:l]+v+a[u:]);
                     ops.append((l,u,v)); strings.append(s); ff.append([lm(dest)-lm(src),ctx(prev,dest,nex)-ctx(prev,src,nex),min(len(support[x]) for x in dest),size,int(k!=len(dest)),int(strip(raw)==strip(v)),int(all(uni[x]>0 for x in src))])
         p=torch.load(root/'base/v112/posteriors'/f'{i}.pt',weights_only=True); p0=torch.load(root/'base/v59/posteriors'/f'{i}.pt',weights_only=True)[0]; vals=[]
         for lp in [p0,p['persian'],p['arabic']]:

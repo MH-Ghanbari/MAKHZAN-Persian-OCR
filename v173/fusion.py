@@ -20,7 +20,7 @@ def run(root,out):
  for j,r in enumerate(inner):
   t=norm(r['word']);w=inner_map[r['id']].get(r['start']);a=w.group() if w else t
   # Real aligned wrong anchors plus clean anchors; synthetic deletions only as a separate stress regime.
-  cases.append(dict(split='clean',crop=j,word=t,truth=t,weight=1.0))
+  cases.append(dict(split='clean',crop=j,word=t,truth=t,weight=1.0));
   if a!=t:cases.append(dict(split='real',crop=j,word=a,truth=t,weight=1.0))
   if len(t)>1:
    k=int(rng.integers(len(t)));a=t[:k]+t[k+1:];cases.append(dict(split='delete',crop=j,word=a,truth=t,weight=.25))

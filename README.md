@@ -4,7 +4,13 @@ Research experiments on historical Persian handwritten text recognition, with a 
 
 This repository contains research scripts, not a standalone pretrained OCR product. Manuscript images, transcriptions, third-party weights, and intermediate arrays are kept outside the public repository.
 
-## Development results
+## Latest experiment v1.67
+
+[Vision readings with edition-assisted correction](v167/README.md) reached **171/2,258 character errors (7.57% CER)** and 145/493 word errors (29.41% WER) on the reconstructed 43-line development subset. On all 60 Nastaliq lines in dev100 the new method reached 211/3,094 (6.82% CER).
+
+This experiment uses three vision readings, a fourth reading with optional Ganjoor matches, and local character alignment. The result is exploratory. The earlier 43 line IDs could only be inferred from group counts. The older v1.59 lexical policy remains the CPU-only reference. For exact replay use the separately held reading caches.
+
+## Earlier development results
 
 | Version | Character errors / 2258 | CER |
 |---|---:|---:|
@@ -38,13 +44,13 @@ All results are from the same repeatedly exposed 43-line development set (five m
 
 [Visual retrieval and approximate MBR](v165/README.md) retained the v1.59 baseline. Main recognizer weights were unavailable; no independent test.
 
-## Latest experiment: v1.66
+## Previous experiment: v1.66
 
 [Multi-scale residual temporal recognizer](v166/README.md) trained a new auxiliary visual architecture and a synthetic line curriculum. Neither improved full-system CER; retain v1.59.
 
 ## Reproduction
 
-The scripts require the separately retained original experiment archives, cached CTC posteriors and word crops. Install CPU PyTorch and the dependencies in requirements.txt. See v159/README.md. Earlier experiment history is retained in the local Git bundle and is not yet imported into this remote.
+The v1.59–v1.66 scripts require the separately retained original experiment archives, cached CTC posteriors and word crops. Install CPU PyTorch and the dependencies in requirements.txt. See v159/README.md. Earlier experiment history is retained in the local Git bundle and is not yet imported into this remote.
 
 ## Versioning
 

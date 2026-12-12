@@ -1,0 +1,254 @@
+{
+  "version": "v1.67",
+  "scope": "Repeated development. Vision-assisted readings, matched public editions and consensus. No independent test. Not a CPU-only result.",
+  "previous_v159": {
+    "errors": 273,
+    "chars": 2258,
+    "word_errors": 182,
+    "words": 493,
+    "source": "Recorded v1.59 lexical result. Exact prediction IDs unavailable."
+  },
+  "inputs": {
+    "manifest_sha256": "b5f4e36a3d3403807b6c71066210e14aee8d22d59706f4edcf84f4188597f309",
+    "reference_sha256": "de87e14bfc89f6ca94284a545e453cb45385fd130cd09adbecf176d87b43ef9e",
+    "ganjoor_sha256": "42d5ae1972cd0343c9d599e9f2f8181163080668dd18b3a7ccb914ef328a8cd8"
+  },
+  "artifacts_sha256": {
+    "context.jsonl": "7e9687b394665d07d5c573785346dec00d2f03d375bef4be1391c06ce3c93eb9",
+    "hinted.jsonl": "8e55febf6c51a4241bd0c74de794168a6ef0b440e8c356756ddea9a7173dc338",
+    "historical.jsonl": "a2fa5389b5048eb0cb4fd1b3cf7d700096b07c8ecb06a08baee87c758a6bb35c",
+    "hpmd_predictions.jsonl": "7f7a354a119d975a1a6b06178e2f281f8ba2a298b75adaa581ff70c3c30c6494",
+    "ink.jsonl": "fbca67a0f751ab074404478123fd4b79e2cfad99dec970dc0c6cc4db95a597eb",
+    "predictions.jsonl": "f3796029f57ac29ad1611efaba1e21f568c6749159317c4d84104f281d8c8432",
+    "vote_predictions.jsonl": "db741f1fcef98d6e9d04d4566767203513fffd5d0980d522ba23a7a9ca0260cb"
+  },
+  "sets": {
+    "dev43": {
+      "lines": 43,
+      "chars": 2258,
+      "words": 493,
+      "metrics": {
+        "htr_frozen": {
+          "errors": 732,
+          "CER": 0.32418069087688217,
+          "word_errors": 367,
+          "WER": 0.744421906693712
+        },
+        "context": {
+          "errors": 205,
+          "CER": 0.09078830823737821,
+          "word_errors": 158,
+          "WER": 0.3204868154158215
+        },
+        "hinted": {
+          "errors": 177,
+          "CER": 0.07838795394154119,
+          "word_errors": 139,
+          "WER": 0.281947261663286
+        },
+        "historical": {
+          "errors": 181,
+          "CER": 0.08015943312666077,
+          "word_errors": 147,
+          "WER": 0.29817444219066935
+        },
+        "hpmd_predictions": {
+          "errors": 966,
+          "CER": 0.42781222320637735,
+          "word_errors": 471,
+          "WER": 0.9553752535496958
+        },
+        "ink": {
+          "errors": 211,
+          "CER": 0.09344552701505757,
+          "word_errors": 158,
+          "WER": 0.3204868154158215
+        },
+        "predictions": {
+          "errors": 171,
+          "CER": 0.07573073516386182,
+          "word_errors": 145,
+          "WER": 0.29411764705882354
+        },
+        "vote_predictions": {
+          "errors": 192,
+          "CER": 0.08503100088573959,
+          "word_errors": 147,
+          "WER": 0.29817444219066935
+        }
+      },
+      "group_errors": [
+        [
+          509,
+          29
+        ],
+        [
+          513,
+          40
+        ],
+        [
+          329,
+          29
+        ],
+        [
+          650,
+          58
+        ],
+        [
+          257,
+          15
+        ]
+      ]
+    },
+    "extra17": {
+      "lines": 17,
+      "chars": 836,
+      "words": 180,
+      "metrics": {
+        "htr_frozen": {
+          "errors": 235,
+          "CER": 0.2811004784688995,
+          "word_errors": 129,
+          "WER": 0.7166666666666667
+        },
+        "context": {
+          "errors": 42,
+          "CER": 0.050239234449760764,
+          "word_errors": 42,
+          "WER": 0.23333333333333334
+        },
+        "hinted": {
+          "errors": 49,
+          "CER": 0.05861244019138756,
+          "word_errors": 42,
+          "WER": 0.23333333333333334
+        },
+        "historical": {
+          "errors": 47,
+          "CER": 0.056220095693779906,
+          "word_errors": 42,
+          "WER": 0.23333333333333334
+        },
+        "hpmd_predictions": {
+          "errors": 325,
+          "CER": 0.388755980861244,
+          "word_errors": 163,
+          "WER": 0.9055555555555556
+        },
+        "ink": {
+          "errors": 43,
+          "CER": 0.05143540669856459,
+          "word_errors": 43,
+          "WER": 0.2388888888888889
+        },
+        "predictions": {
+          "errors": 40,
+          "CER": 0.04784688995215311,
+          "word_errors": 39,
+          "WER": 0.21666666666666667
+        },
+        "vote_predictions": {
+          "errors": 43,
+          "CER": 0.05143540669856459,
+          "word_errors": 43,
+          "WER": 0.2388888888888889
+        }
+      },
+      "group_errors": [
+        [
+          320,
+          22
+        ],
+        [
+          516,
+          18
+        ]
+      ]
+    },
+    "nastaliq60": {
+      "lines": 60,
+      "chars": 3094,
+      "words": 673,
+      "metrics": {
+        "htr_frozen": {
+          "errors": 967,
+          "CER": 0.3125404007756949,
+          "word_errors": 496,
+          "WER": 0.736998514115899
+        },
+        "context": {
+          "errors": 247,
+          "CER": 0.07983193277310924,
+          "word_errors": 200,
+          "WER": 0.2971768202080238
+        },
+        "hinted": {
+          "errors": 226,
+          "CER": 0.07304460245636717,
+          "word_errors": 181,
+          "WER": 0.2689450222882615
+        },
+        "historical": {
+          "errors": 228,
+          "CER": 0.07369101486748546,
+          "word_errors": 189,
+          "WER": 0.28083209509658247
+        },
+        "hpmd_predictions": {
+          "errors": 1291,
+          "CER": 0.41725921137685845,
+          "word_errors": 634,
+          "WER": 0.9420505200594353
+        },
+        "ink": {
+          "errors": 254,
+          "CER": 0.08209437621202327,
+          "word_errors": 201,
+          "WER": 0.2986627043090639
+        },
+        "predictions": {
+          "errors": 211,
+          "CER": 0.06819650937297995,
+          "word_errors": 184,
+          "WER": 0.27340267459138184
+        },
+        "vote_predictions": {
+          "errors": 235,
+          "CER": 0.07595345830639948,
+          "word_errors": 190,
+          "WER": 0.2823179791976226
+        }
+      },
+      "group_errors": [
+        [
+          509,
+          29
+        ],
+        [
+          513,
+          40
+        ],
+        [
+          320,
+          22
+        ],
+        [
+          329,
+          29
+        ],
+        [
+          516,
+          18
+        ],
+        [
+          650,
+          58
+        ],
+        [
+          257,
+          15
+        ]
+      ]
+    }
+  }
+}

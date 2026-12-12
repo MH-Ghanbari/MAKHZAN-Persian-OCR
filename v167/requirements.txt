@@ -1,0 +1,4 @@
+rapidfuzz==3.14.7
+Pillow>=9.1
+edlib==1.3.9.post1
+# Optional HPMD baseline also needs CPU torch, numpy and safetensors.

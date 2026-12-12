@@ -20,3 +20,14 @@ __pycache__/
 **/candidates.json
 
 **/features.json
+
+# Local v1.67 inputs, model and OCR runs
+*.safetensors
+v167/*.jsonl
+v167/runs/
+**/ink.jsonl
+**/context.jsonl
+**/historical.jsonl
+**/*predictions.jsonl
+**/hints.json
+**/hinted.jsonl

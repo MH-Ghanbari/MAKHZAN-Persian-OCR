@@ -16,3 +16,5 @@ __pycache__/
 **/*references*.jsonl
 **/*predictions*.json
 **/*locked*.json
+
+**/candidates.json

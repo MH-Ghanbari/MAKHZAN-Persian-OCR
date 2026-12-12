@@ -1,4 +1,4 @@
-"""Historical Persian OCR correction experiments, CPU edition (v1.73)."""
+"""Historical Persian OCR correction using local visual models."""
 
 import argparse
 import collections as C
@@ -817,7 +817,7 @@ def evaluate_agreement(root,out,local_predictions):
     a=read(root/'v159/word_visual_predictions.json')['lexical']
     b=read(local_predictions)
     c=read(out/'predictions.json')['learned_all']
-    p={k:{} for k in ['agreement','safe_union','v172','v173']}
+    p={k:{} for k in ['agreement','safe_union','local_visual','spatial_attention']}
     assert set(a)==set(b)==set(c)
     for i,s in a.items():
         x,y=changes(s,b[i]),changes(s,c[i])
@@ -825,8 +825,8 @@ def evaluate_agreement(root,out,local_predictions):
         union=common|{v for v in x-y if not any(conflicts(v,w) for w in y-x)}|{v for v in y-x if not any(conflicts(v,w) for w in x-y)}
         p['agreement'][i]=apply(s,common)
         p['safe_union'][i]=apply(s,union)
-        p['v172'][i]=b[i]
-        p['v173'][i]=c[i]
+        p['local_visual'][i]=b[i]
+        p['spatial_attention'][i]=c[i]
     write(out/'merge_predictions.json',p)
     ref={r['id']:norm(r['reference']) for r in map(json.loads,(root/'MAKHZAN_v141/data/dev100_references.jsonl').read_text().splitlines()) if r['id'] in a}
     n=sum(map(len,ref.values()))

@@ -1,0 +1,291 @@
+{
+  "seed": 169,
+  "inner_lines": 60,
+  "trials": 10,
+  "fit_vocabulary": 3638,
+  "stress": {
+    "independent": {
+      "guided": {
+        "errors": 697,
+        "chars": 35800,
+        "CER": 0.01946927374301676,
+        "word_errors": 697,
+        "words": 7470,
+        "WER": 0.09330655957161982,
+        "changed_lines": 0
+      },
+      "codepoint": {
+        "errors": 132,
+        "chars": 35800,
+        "CER": 0.003687150837988827,
+        "word_errors": 132,
+        "words": 7470,
+        "WER": 0.017670682730923693,
+        "changed_lines": 375
+      },
+      "atomic": {
+        "errors": 133,
+        "chars": 35800,
+        "CER": 0.0037150837988826815,
+        "word_errors": 133,
+        "words": 7470,
+        "WER": 0.017804551539491297,
+        "changed_lines": 375
+      },
+      "word_guard": {
+        "errors": 173,
+        "chars": 35800,
+        "CER": 0.004832402234636871,
+        "word_errors": 173,
+        "words": 7470,
+        "WER": 0.023159303882195448,
+        "changed_lines": 373
+      },
+      "fallback": {
+        "errors": 173,
+        "chars": 35800,
+        "CER": 0.004832402234636871,
+        "word_errors": 173,
+        "words": 7470,
+        "WER": 0.023159303882195448,
+        "changed_lines": 373
+      },
+      "risk_guard": {
+        "errors": 304,
+        "chars": 35800,
+        "CER": 0.008491620111731844,
+        "word_errors": 304,
+        "words": 7470,
+        "WER": 0.04069611780455154,
+        "changed_lines": 287
+      }
+    },
+    "correlated": {
+      "guided": {
+        "errors": 409,
+        "chars": 35800,
+        "CER": 0.011424581005586592,
+        "word_errors": 409,
+        "words": 7470,
+        "WER": 0.054752342704149935,
+        "changed_lines": 0
+      },
+      "codepoint": {
+        "errors": 922,
+        "chars": 35800,
+        "CER": 0.025754189944134077,
+        "word_errors": 922,
+        "words": 7470,
+        "WER": 0.12342704149933066,
+        "changed_lines": 536
+      },
+      "atomic": {
+        "errors": 922,
+        "chars": 35800,
+        "CER": 0.025754189944134077,
+        "word_errors": 922,
+        "words": 7470,
+        "WER": 0.12342704149933066,
+        "changed_lines": 536
+      },
+      "word_guard": {
+        "errors": 907,
+        "chars": 35800,
+        "CER": 0.025335195530726256,
+        "word_errors": 907,
+        "words": 7470,
+        "WER": 0.1214190093708166,
+        "changed_lines": 532
+      },
+      "fallback": {
+        "errors": 907,
+        "chars": 35800,
+        "CER": 0.025335195530726256,
+        "word_errors": 907,
+        "words": 7470,
+        "WER": 0.1214190093708166,
+        "changed_lines": 532
+      },
+      "risk_guard": {
+        "errors": 239,
+        "chars": 35800,
+        "CER": 0.006675977653631285,
+        "word_errors": 239,
+        "words": 7470,
+        "WER": 0.03199464524765729,
+        "changed_lines": 192
+      }
+    },
+    "edition_noise": {
+      "guided": {
+        "errors": 1678,
+        "chars": 35800,
+        "CER": 0.046871508379888266,
+        "word_errors": 1678,
+        "words": 7470,
+        "WER": 0.2246318607764391,
+        "changed_lines": 0
+      },
+      "codepoint": {
+        "errors": 428,
+        "chars": 35800,
+        "CER": 0.011955307262569832,
+        "word_errors": 426,
+        "words": 7470,
+        "WER": 0.0570281124497992,
+        "changed_lines": 574
+      },
+      "atomic": {
+        "errors": 428,
+        "chars": 35800,
+        "CER": 0.011955307262569832,
+        "word_errors": 426,
+        "words": 7470,
+        "WER": 0.0570281124497992,
+        "changed_lines": 574
+      },
+      "word_guard": {
+        "errors": 440,
+        "chars": 35800,
+        "CER": 0.012290502793296089,
+        "word_errors": 440,
+        "words": 7470,
+        "WER": 0.058902275769745646,
+        "changed_lines": 567
+      },
+      "fallback": {
+        "errors": 440,
+        "chars": 35800,
+        "CER": 0.012290502793296089,
+        "word_errors": 440,
+        "words": 7470,
+        "WER": 0.058902275769745646,
+        "changed_lines": 567
+      },
+      "risk_guard": {
+        "errors": 752,
+        "chars": 35800,
+        "CER": 0.02100558659217877,
+        "word_errors": 750,
+        "words": 7470,
+        "WER": 0.10040160642570281,
+        "changed_lines": 476
+      }
+    }
+  },
+  "proxy": {
+    "late_related": {
+      "guided": {
+        "errors": 273,
+        "chars": 2258,
+        "CER": 0.12090345438441098,
+        "word_errors": 182,
+        "words": 493,
+        "WER": 0.3691683569979716,
+        "changed_lines": 0
+      },
+      "codepoint": {
+        "errors": 278,
+        "chars": 2258,
+        "CER": 0.12311780336581045,
+        "word_errors": 184,
+        "words": 493,
+        "WER": 0.37322515212981744,
+        "changed_lines": 3
+      },
+      "atomic": {
+        "errors": 278,
+        "chars": 2258,
+        "CER": 0.12311780336581045,
+        "word_errors": 184,
+        "words": 493,
+        "WER": 0.37322515212981744,
+        "changed_lines": 3
+      },
+      "word_guard": {
+        "errors": 278,
+        "chars": 2258,
+        "CER": 0.12311780336581045,
+        "word_errors": 184,
+        "words": 493,
+        "WER": 0.37322515212981744,
+        "changed_lines": 3
+      },
+      "fallback": {
+        "errors": 278,
+        "chars": 2258,
+        "CER": 0.12311780336581045,
+        "word_errors": 184,
+        "words": 493,
+        "WER": 0.37322515212981744,
+        "changed_lines": 3
+      },
+      "risk_guard": {
+        "errors": 278,
+        "chars": 2258,
+        "CER": 0.12311780336581045,
+        "word_errors": 183,
+        "words": 493,
+        "WER": 0.3711967545638945,
+        "changed_lines": 9
+      }
+    },
+    "early_rag_related": {
+      "guided": {
+        "errors": 303,
+        "chars": 2258,
+        "CER": 0.1341895482728078,
+        "word_errors": 203,
+        "words": 493,
+        "WER": 0.4117647058823529,
+        "changed_lines": 0
+      },
+      "codepoint": {
+        "errors": 318,
+        "chars": 2258,
+        "CER": 0.1408325952170062,
+        "word_errors": 218,
+        "words": 493,
+        "WER": 0.4421906693711968,
+        "changed_lines": 12
+      },
+      "atomic": {
+        "errors": 318,
+        "chars": 2258,
+        "CER": 0.1408325952170062,
+        "word_errors": 218,
+        "words": 493,
+        "WER": 0.4421906693711968,
+        "changed_lines": 12
+      },
+      "word_guard": {
+        "errors": 331,
+        "chars": 2258,
+        "CER": 0.14658990256864482,
+        "word_errors": 215,
+        "words": 493,
+        "WER": 0.43610547667342797,
+        "changed_lines": 15
+      },
+      "fallback": {
+        "errors": 331,
+        "chars": 2258,
+        "CER": 0.14658990256864482,
+        "word_errors": 215,
+        "words": 493,
+        "WER": 0.43610547667342797,
+        "changed_lines": 15
+      },
+      "risk_guard": {
+        "errors": 305,
+        "chars": 2258,
+        "CER": 0.13507528786536757,
+        "word_errors": 204,
+        "words": 493,
+        "WER": 0.41379310344827586,
+        "changed_lines": 6
+      }
+    }
+  },
+  "scope": "Simulated errors on inner reference strings, not image inference. Real proxy uses older cached correlated OCR. No v167 readings, no new v167 CER or independent test."
+}

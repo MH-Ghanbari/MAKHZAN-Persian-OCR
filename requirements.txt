@@ -1,5 +1,6 @@
-numpy
-torch
-rapidfuzz
-scikit-learn
-Pillow
+numpy==2.3.5
+opencv-python-headless==4.13.0.92
+scikit-learn==1.8.0
+scipy==1.17.0
+rapidfuzz==3.14.3
+joblib==1.5.3

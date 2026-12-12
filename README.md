@@ -1,57 +1,106 @@
 # MAKHZAN Persian OCR
 
-Research experiments on historical Persian handwritten text recognition, with a focus on Nastaliq, character-level error correction and CPU-compatible decoding.
+Historical Persian handwritten text recognition, with a focus on Nastaliq and local CPU-based error correction.
 
-This repository contains research scripts, not a standalone pretrained OCR product. Manuscript images, transcriptions, third-party weights, and intermediate arrays are kept outside the public repository.
+The current version (v1.73) combines a character-level visual classifier with a small spatial-attention word recognizer. The system starts from cached line OCR predictions and accepts character edits supported by both correction streams.
 
-## Latest experiment v1.67
+## Results
 
-[Vision readings with edition-assisted correction](v167/README.md) reached **171/2,258 character errors (7.57% CER)** and 145/493 word errors (29.41% WER) on the reconstructed 43-line development subset. On all 60 Nastaliq lines in dev100 the new method reached 211/3,094 (6.82% CER).
+The development benchmark contains 43 Nastaliq lines from five manuscript groups, with 2,258 reference characters and 493 words.
 
-This experiment uses three vision readings, a fourth reading with optional Ganjoor matches, and local character alignment. The result is exploratory. The earlier 43 line IDs could only be inferred from group counts. The older v1.59 lexical policy remains the CPU-only reference. For exact replay use the separately held reading caches.
+| Method | Character errors | CER | Word errors | WER |
+| --- | ---: | ---: | ---: | ---: |
+| Baseline (v1.59) | 273 | 12.090% | 182 | 36.92% |
+| Local visual correction | 273 | 12.090% | 180 | 36.51% |
+| Spatial-attention correction | 274 | 12.135% | 179 | 36.31% |
+| Nonconflicting union | 275 | 12.179% | 178 | 36.11% |
+| **Agreement** | **272** | **12.046%** | **181** | **36.71%** |
 
-## Earlier development results
+The agreement policy is retained because character error rate is the primary metric. It changes one line relative to the baseline. Both cached replay and fresh training of the auxiliary models reproduced these counts in the documented CPU environment.
 
-| Version | Character errors / 2258 | CER |
-|---|---:|---:|
-| v1.25 | 291 | 12.89% |
-| v1.43 | 289 | 12.80% |
-| v1.48 | 280 | 12.40% |
-| v1.49 | 279 | 12.36% |
-| v1.50 | 278 | 12.31% |
-| v1.59 (best exploratory policy) | 273 | 12.09% |
-| v1.59 (nested family selection) | 274 | 12.13% |
+These are exploratory development results, not an independent test result. The development set has been used repeatedly, and the final agreement rule was evaluated post hoc.
 
-All results are from the same repeatedly exposed 43-line development set (five manuscript groups), not an independent test. v1.60 through v1.66 did not improve v1.59. The best v1.59 WER is 182/493 = 36.92%.
+## Method
 
-## Previous experiment: v1.61
+1. **Character correction.** HOG descriptors, spatial ink statistics and connected components represent aligned character crops. Family-specific logistic regression models are trained on 5,272 fit patches. Local CTC probabilities and fit-set word frequencies help restrict corrections.
+2. **Word recognition.** A compact convolutional encoder produces 72 spatial tokens. A Transformer decoder predicts characters; a separate head estimates word length. The model has 84,709 trainable parameters and is trained on 5,389 real word crops.
+3. **Fine-tuning and scoring.** The word recognizer is fine-tuned using OCR confusions and single-character deletions. Candidate words are scored using image-conditioned probabilities, length evidence and a lexicon constructed from the fit set.
+4. **Calibration.** Correction policies are selected using inner validation data. The learned word-level correction model uses manuscript-group cross-fitting on the inner split.
+5. **Agreement.** Both streams propose edits to the same baseline transcription. The final result applies only identical edits proposed independently by both streams. No reference text is used to construct the agreement.
 
-[Lexical retrieval and benefit/harm ranking](v161/README.md) tested 3,828 candidate edits; the nested learned policy retained the baseline (273 errors). v1.59 remains the best exploratory version.
+The attention model is a supplementary candidate scorer rather than a strong standalone reader. Its refined checkpoint achieves 85.22% pair-ranking accuracy on 2,720 inner comparisons; its free-running word CER is 78.13%.
 
-## Previous experiment: v1.62
+## Requirements
 
-[Noisy-channel and contextual mark ablation](v162/README.md) tested 63 scoring families, retaining the v1.59 baseline. A paired manuscript-level audit compares native streams and reports descriptive uncertainty; no independent test has been performed.
+Tested on Linux, Python 3.13.5, with PyTorch 2.10.0+cpu. A GPU is not required for the auxiliary training stages.
 
-## Previous experiment: v1.63
+```bash
+git clone https://github.com/MH-Ghanbari/MAKHZAN-Persian-OCR.git
+cd MAKHZAN-Persian-OCR
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+python -m pip install -r requirements.txt
+```
 
-[Consensus, phrase retrieval and real OCR confusion channel](v163/README.md) retained the v1.59 baseline. Four ablations did not reduce development CER below 12.09%; the target under 12% requires three fewer character errors.
+On Windows, activate the environment with `.venv\Scripts\activate` and set thread environment variables using PowerShell if needed.
 
-## Previous experiment: v1.64
+## Private research inputs
 
-[Focused deletion recovery](v164/README.md) fine-tuned a word recognizer on 5,389 crops. Inner pair-ranking accuracy improved to 62.14%, but the nested OCR result was 276 errors; v1.59 remains best.
+The repository contains one Python entry point, `mahkzan.py`. Manuscript images, transcriptions, third-party weights, cached probabilities and intermediate research artifacts are not distributed here. The original research workspace is required.
 
-## Previous experiment: v1.65
+Arrange the supplied private archives so their `ocrwork` directory has the following layout:
 
-[Visual retrieval and approximate MBR](v165/README.md) retained the v1.59 baseline. Main recognizer weights were unavailable; no independent test.
+```text
+ocrwork/
+  MAKHZAN_v141/data/
+    fit_references.jsonl
+    inner_references.jsonl
+    dev100_references.jsonl
+  v122/predictions.json
+  v124/patches.json
+  v124/patches.npz
+  v125/words.json
+  v125/inner_negatives.json
+  v126/expanded.json
+  v126/expanded.npz
+  v127/features_locked.json
+  v159/word_visual_predictions.json
+  v172/conservative_predictions.json
+  v173/predictions.json
+```
 
-## Previous experiment: v1.66
+The versioned directory names above refer to the private inputs, not separate source-code directories. Recover the inputs from the CPU handoff and v1.72/v1.73 results archives. Only the baseline, two frozen correction streams and reference JSONL are needed for replay.
 
-[Multi-scale residual temporal recognizer](v166/README.md) trained a new auxiliary visual architecture and a synthetic line curriculum. Neither improved full-system CER; retain v1.59.
+### Replay the recorded experiment
 
-## Reproduction
+```bash
+python mahkzan.py replay --root /path/to/ocrwork --out results-replay
+```
 
-The v1.59–v1.66 scripts require the separately retained original experiment archives, cached CTC posteriors and word crops. Install CPU PyTorch and the dependencies in requirements.txt. See v159/README.md. Earlier experiment history is retained in the local Git bundle and is not yet imported into this remote.
+Inspect `results-replay/merge_report.json` for aggregate metrics and `merge_predictions.json` for the corrected transcriptions. The agreement result should be 272/2258 character errors and 181/493 word errors.
 
-## Versioning
+### Retrain the correction models
 
-Record each experiment in its own directory, including baseline, data split, CER/WER, and negative results. Keep the best configuration separate from the most recent experiment.
+```bash
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=3 MKL_NUM_THREADS=3
+python mahkzan.py train --root /path/to/ocrwork --out results-train
+```
+
+The command trains the local visual classifiers, trains the spatial-attention model for 10 epochs, fine-tunes it for 8 epochs, calibrates the correction streams and evaluates their agreement. It writes the model checkpoints, training histories, predictions and reports under `results-train/local/` and `results-train/attention/`. The final comparison is in `results-train/attention/merge_report.json`.
+
+Choose a new output directory for each run. The script does not overwrite existing output directories or modify the supplied private inputs. Load only trusted research artifacts.
+
+## Evaluation protocol
+
+The private dataset has 740 fit lines, 60 inner validation lines and 100 development lines. The historical dev43 benchmark is the 43-line Nastaliq subset defined by the frozen baseline IDs. The fit, inner and development manuscript groups are disjoint.
+
+CER is the total character edit distance divided by the total number of reference characters. WER uses word-token edit distance and the total reference word count. Text is normalized to Unicode NFC, Arabic yeh/kaf variants are folded and whitespace is collapsed. Diacritics and zero-width non-joiners are preserved.
+
+## Limitations and future work
+
+The upstream line recognizer weights were not available when this version was consolidated. Both modes depend on existing aligned crops and cached baseline predictions. The training mode reruns the auxiliary neural and statistical models, but does not perform new end-to-end OCR of arbitrary manuscript images. Some validation crops use reference-guided alignment. The earlier baseline was developed on the same exposed development set.
+
+The next steps are to recover or replace the upstream recognizer, evaluate on unseen manuscript groups, and investigate GPU-assisted training of a complete visual recognizer. A final held-out evaluation is needed before making generalization claims.
+
+Earlier experiments and negative results are retained in the [archive branch](https://github.com/MH-Ghanbari/MAKHZAN-Persian-OCR/tree/archive/pre-cleanup-v173) and [v1.73 experiment branch](https://github.com/MH-Ghanbari/MAKHZAN-Persian-OCR/tree/experiment/v173-spatial-attention).

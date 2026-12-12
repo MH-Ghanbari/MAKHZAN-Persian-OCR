@@ -18,3 +18,5 @@ __pycache__/
 **/*locked*.json
 
 **/candidates.json
+
+**/features.json

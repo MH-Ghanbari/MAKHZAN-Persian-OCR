@@ -1,0 +1,195 @@
+{
+  "version": "v1.73",
+  "training": {
+    "epoch": 10,
+    "inner_char_errors": 1826,
+    "inner_chars": 2250,
+    "inner_CER": 0.8115555555555556,
+    "inner_exact": 18,
+    "inner_words": 544,
+    "nll": 2.230299625383075,
+    "length_accuracy": 0.48161764705882354,
+    "pair_accuracy": 0.8150735294117647,
+    "deletion_pair_accuracy": 0.5006385696040868,
+    "image_shuffle_accuracy": 0.8970588235294118,
+    "pairs": 2720,
+    "deletion_pairs": 783,
+    "seconds": 31.798139077999622
+  },
+  "refined": {
+    "epoch": 7,
+    "inner_char_errors": 1758,
+    "inner_chars": 2250,
+    "inner_CER": 0.7813333333333333,
+    "inner_exact": 28,
+    "inner_words": 544,
+    "nll": 2.102917921739386,
+    "length_accuracy": 0.48713235294117646,
+    "pair_accuracy": 0.8522058823529411,
+    "deletion_pair_accuracy": 0.6219667943805874,
+    "image_shuffle_accuracy": 0.9191176470588235,
+    "pairs": 2720,
+    "deletion_pairs": 783,
+    "seconds": 34.9866453099994
+  },
+  "fusion": {
+    "scope": "Fit-only training, inner calibration and manuscript-cross-fitted risk training using clean, real greedy-confusion and simulated deletion word anchors; fresh neural word-crop inference, cached line baseline; repeated dev, not independent test.",
+    "cases": {
+      "clean": 544,
+      "delete": 543,
+      "real": 155,
+      "dev": 438
+    },
+    "candidate_count": 30141,
+    "policies": 162,
+    "inner_weighted_baseline": 374.75,
+    "choices": {
+      "insertion": {
+        "policy": [
+          "refined",
+          0,
+          0,
+          1,
+          "insertion"
+        ],
+        "threshold": 8,
+        "weighted_gain": 5.75,
+        "changes": 133
+      },
+      "all": {
+        "policy": [
+          "refined",
+          1,
+          0,
+          0.5,
+          "all"
+        ],
+        "threshold": 8,
+        "weighted_gain": 1,
+        "changes": 13
+      },
+      "learned_insertion": {
+        "model": "linear",
+        "risk": 0.5,
+        "threshold": 0.05,
+        "weighted_gain": 27.5,
+        "changes": 261,
+        "folds": [
+          "2178",
+          "2301",
+          "2341",
+          "3341"
+        ]
+      },
+      "learned_all": {
+        "model": "linear",
+        "risk": 1,
+        "threshold": 0.2,
+        "weighted_gain": 29.5,
+        "changes": 163,
+        "folds": [
+          "2178",
+          "2301",
+          "2341",
+          "3341"
+        ]
+      }
+    },
+    "metrics": {
+      "baseline": {
+        "errors": 273,
+        "CER": 0.12090345438441098,
+        "word_errors": 182,
+        "WER": 0.3691683569979716,
+        "changed_lines": 0
+      },
+      "insertion": {
+        "errors": 273,
+        "CER": 0.12090345438441098,
+        "word_errors": 182,
+        "WER": 0.3691683569979716,
+        "changed_lines": 0
+      },
+      "all": {
+        "errors": 273,
+        "CER": 0.12090345438441098,
+        "word_errors": 182,
+        "WER": 0.3691683569979716,
+        "changed_lines": 0
+      },
+      "learned_insertion": {
+        "errors": 280,
+        "CER": 0.12400354295837024,
+        "word_errors": 187,
+        "WER": 0.3793103448275862,
+        "changed_lines": 9
+      },
+      "learned_all": {
+        "errors": 274,
+        "CER": 0.12134632418069087,
+        "word_errors": 179,
+        "WER": 0.3630831643002028,
+        "changed_lines": 5
+      }
+    },
+    "chars": 2258,
+    "words": 493
+  },
+  "merge": {
+    "scope": "Post-hoc exploratory merge of frozen outputs; no labels in merge rules; same exposed dev; not a new held-out result.",
+    "metrics": {
+      "agreement": {
+        "errors": 272,
+        "CER": 0.1204605845881311,
+        "word_errors": 181,
+        "WER": 0.3671399594320487,
+        "changed_lines": 1
+      },
+      "safe_union": {
+        "errors": 275,
+        "CER": 0.12178919397697077,
+        "word_errors": 178,
+        "WER": 0.36105476673427994,
+        "changed_lines": 12
+      },
+      "v172": {
+        "errors": 273,
+        "CER": 0.12090345438441098,
+        "word_errors": 180,
+        "WER": 0.36511156186612576,
+        "changed_lines": 8
+      },
+      "v173": {
+        "errors": 274,
+        "CER": 0.12134632418069087,
+        "word_errors": 179,
+        "WER": 0.3630831643002028,
+        "changed_lines": 5
+      }
+    }
+  },
+  "family_ablation": {
+    "scope": "Post-hoc exploratory cross-family merge, no reference in construction, same exposed dev. v164 used dev-group calibration.",
+    "metrics": {
+      "three_model_vote": {
+        "errors": 273,
+        "CER": 0.12090345438441098,
+        "word_errors": 181,
+        "WER": 0.3671399594320487,
+        "changed_lines": 2
+      },
+      "local_attention_family_vote": {
+        "errors": 272,
+        "CER": 0.1204605845881311,
+        "word_errors": 181,
+        "WER": 0.3671399594320487,
+        "changed_lines": 1
+      }
+    }
+  },
+  "promoted": false,
+  "baseline_errors": 273,
+  "best_exploratory_errors": 272,
+  "reference_chars": 2258,
+  "reference_words": 493
+}

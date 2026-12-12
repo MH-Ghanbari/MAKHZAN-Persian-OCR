@@ -1,0 +1,27 @@
+# MAKHZAN Persian OCR
+
+Research experiments on historical Persian handwritten text recognition, with a focus on Nastaliq, character-level error correction and CPU-compatible decoding.
+
+This repository contains research scripts, not a standalone pretrained OCR product. Manuscript images, transcriptions, third-party weights, and intermediate arrays are kept outside the public repository.
+
+## Development results
+
+| Version | Character errors / 2258 | CER |
+|---|---:|---:|
+| v1.25 | 291 | 12.89% |
+| v1.43 | 289 | 12.80% |
+| v1.48 | 280 | 12.40% |
+| v1.49 | 279 | 12.36% |
+| v1.50 | 278 | 12.31% |
+| v1.59 (best exploratory policy) | 273 | 12.09% |
+| v1.59 (nested family selection) | 274 | 12.13% |
+
+All results are from the same repeatedly exposed 43-line development set (five manuscript groups), not an independent test. v1.60 did not improve v1.59. The best v1.59 WER is 182/493 = 36.92%.
+
+## Reproduction
+
+The scripts require the separately retained original experiment archives, cached CTC posteriors and word crops. Install CPU PyTorch and the dependencies in requirements.txt. See v159/README.md. Earlier experiment history is retained in the local Git bundle and is not yet imported into this remote.
+
+## Versioning
+
+Record each experiment in its own directory, including baseline, data split, CER/WER, and negative results. Keep the best configuration separate from the most recent experiment.

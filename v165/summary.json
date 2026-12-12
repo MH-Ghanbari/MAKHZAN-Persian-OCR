@@ -1,0 +1,56 @@
+{
+  "version": "v1.65",
+  "baseline": "v1.59",
+  "lines": 43,
+  "groups": 5,
+  "reference_characters": 2258,
+  "reference_words": 493,
+  "visual_retrieval": {
+    "fit_crops": 5389,
+    "inner_crops": 544,
+    "mapped_crops": 421,
+    "inner_retrieval": {
+      "all": {
+        "accuracy": 0.027573529411764705,
+        "CER": 0.8786666666666667
+      },
+      "nastaliq": {
+        "accuracy": 0.022058823529411766,
+        "CER": 0.8924444444444445
+      }
+    },
+    "candidates": 4352,
+    "beneficial": 45,
+    "families": 36
+  },
+  "mbr": {
+    "candidates": 52328,
+    "families": 18
+  },
+  "baseline_metrics": {
+    "errors": 273,
+    "CER": 0.12090345438441098,
+    "word_errors": 182,
+    "WER": 0.3691683569979716,
+    "improved": 0,
+    "worse": 0
+  },
+  "visual_nested": {
+    "errors": 273,
+    "CER": 0.12090345438441098,
+    "word_errors": 182,
+    "WER": 0.3691683569979716,
+    "improved": 0,
+    "worse": 0
+  },
+  "mbr_nested": {
+    "errors": 273,
+    "CER": 0.12090345438441098,
+    "word_errors": 182,
+    "WER": 0.3691683569979716,
+    "improved": 0,
+    "worse": 0
+  },
+  "promoted": false,
+  "scope": "Repeated development; no independent test; no fresh main-network inference; same-manuscript retrieval is transductive; MBR probabilities approximate."
+}

@@ -1,0 +1,63 @@
+{
+  "scope": "New single-pass ChatGPT visual transcription, no reference read during prediction, no retrieval or four-reading v167 replay. Previously exposed development set. Not an independent held-out test.",
+  "predictions_sha256": "c95ab2dd91447d8678f77c0f44f144f88ea92f36804bb19622fdfe935f41981d",
+  "manifest_sha256": "b5f4e36a3d3403807b6c71066210e14aee8d22d59706f4edcf84f4188597f309",
+  "references_sha256": "de87e14bfc89f6ca94284a545e453cb45385fd130cd09adbecf176d87b43ef9e",
+  "metrics": {
+    "lines": 43,
+    "chars": 2258,
+    "words": 493,
+    "errors": 407,
+    "CER": 0.18024800708591673,
+    "word_errors": 230,
+    "WER": 0.4665314401622718
+  },
+  "by_group": {
+    "971": {
+      "lines": 9,
+      "chars": 257,
+      "words": 58,
+      "errors": 31,
+      "CER": 0.12062256809338522,
+      "word_errors": 16,
+      "WER": 0.27586206896551724
+    },
+    "1482": {
+      "lines": 8,
+      "chars": 509,
+      "words": 114,
+      "errors": 42,
+      "CER": 0.0825147347740668,
+      "word_errors": 35,
+      "WER": 0.30701754385964913
+    },
+    "2017": {
+      "lines": 9,
+      "chars": 513,
+      "words": 110,
+      "errors": 100,
+      "CER": 0.1949317738791423,
+      "word_errors": 54,
+      "WER": 0.4909090909090909
+    },
+    "2300": {
+      "lines": 8,
+      "chars": 329,
+      "words": 65,
+      "errors": 56,
+      "CER": 0.1702127659574468,
+      "word_errors": 31,
+      "WER": 0.47692307692307695
+    },
+    "3496": {
+      "lines": 9,
+      "chars": 650,
+      "words": 146,
+      "errors": 178,
+      "CER": 0.27384615384615385,
+      "word_errors": 94,
+      "WER": 0.6438356164383562
+    }
+  },
+  "v167_replay_status": "Blocked: original private ink, context, historical and hinted JSONL files unavailable."
+}

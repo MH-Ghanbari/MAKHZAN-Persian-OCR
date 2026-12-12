@@ -1,0 +1,74 @@
+{
+  "fit_words": 5389,
+  "fit_marked": 141,
+  "inner_words": 544,
+  "inner_marked": 18,
+  "inner_metrics": {
+    "0.001": {
+      "AP": 0.03733852392590282,
+      "AUC": 0.5434093789607097
+    },
+    "0.01": {
+      "AP": 0.03510519528078744,
+      "AUC": 0.4800380228136882
+    },
+    "0.1": {
+      "AP": 0.032163788337526686,
+      "AUC": 0.44148711449091677
+    }
+  },
+  "selected_C": 0.001,
+  "dev_word_crops": 447,
+  "candidates": 75,
+  "metrics": {
+    "baseline": {
+      "errors": 278,
+      "CER": 0.12311780336581045,
+      "word_errors": 184,
+      "WER": 0.37322515212981744
+    },
+    "nested": {
+      "errors": 274,
+      "CER": 0.12134632418069087,
+      "word_errors": 183,
+      "WER": 0.3711967545638945
+    },
+    "image": {
+      "errors": 279,
+      "CER": 0.12356067316209035,
+      "word_errors": 185,
+      "WER": 0.3752535496957404
+    },
+    "lexical": {
+      "errors": 273,
+      "CER": 0.12090345438441098,
+      "word_errors": 182,
+      "WER": 0.3691683569979716
+    },
+    "image_lexical": {
+      "errors": 275,
+      "CER": 0.12178919397697077,
+      "word_errors": 183,
+      "WER": 0.3711967545638945
+    },
+    "image_ctc": {
+      "errors": 279,
+      "CER": 0.12356067316209035,
+      "word_errors": 185,
+      "WER": 0.3752535496957404
+    },
+    "joint": {
+      "errors": 279,
+      "CER": 0.12356067316209035,
+      "word_errors": 185,
+      "WER": 0.3752535496957404
+    },
+    "joint_light_ctc": {
+      "errors": 279,
+      "CER": 0.12356067316209035,
+      "word_errors": 185,
+      "WER": 0.3752535496957404
+    }
+  },
+  "scope": "Fit-only image classifier; inner crop AP selects regularization. Dev policy thresholds selected on other groups, prior baseline exposed. No independent final test."
+}

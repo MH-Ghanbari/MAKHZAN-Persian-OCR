@@ -1,0 +1,95 @@
+{
+  "version": "v1.72",
+  "scope": "CPU-only cached full-line baseline; fresh local patch classifier inference, no independent test. Fit-only learning and inner-only policy selection.",
+  "lines": 43,
+  "reference_chars": 2258,
+  "reference_words": 493,
+  "patches": {
+    "fit": 5272,
+    "inner": 1472,
+    "dev": 1101,
+    "mapped": 1093,
+    "fit_marked": 72,
+    "inner_marked": 10,
+    "features": 1494,
+    "inner_ctc_errors": 224,
+    "inner_fused_errors": 214,
+    "inner_mark_AP": 0.013705837054198824
+  },
+  "conservative": {
+    "inner_instances": 900,
+    "inner_baseline_errors": 1694,
+    "inner_selected_errors": 1432,
+    "inner_changed_lines": 308,
+    "policies": 73,
+    "policy": {
+      "visual_margin": 0,
+      "local_ctc_margin": -4,
+      "lexical_log_ratio": 1,
+      "attested": true
+    },
+    "dev_improved_lines": 4,
+    "dev_worse_lines": 3,
+    "dev_tied_changed_lines": 1
+  },
+  "learned": {
+    "fit_examples": 143660,
+    "fit_classes": {
+      "harm": 128995,
+      "neutral": 10392,
+      "benefit": 4273
+    },
+    "inner_instances": 900,
+    "inner_baseline_errors": 1763,
+    "inner_selected_errors": 1536,
+    "inner_changed_lines": 347,
+    "policies": 24,
+    "threshold": 0.9,
+    "attested": true
+  },
+  "metrics": {
+    "baseline": {
+      "errors": 273,
+      "CER": 0.12090345438441098,
+      "word_errors": 182,
+      "WER": 0.3691683569979716,
+      "changed_lines": 0
+    },
+    "letters": {
+      "errors": 349,
+      "CER": 0.1545615589016829,
+      "word_errors": 227,
+      "WER": 0.460446247464503,
+      "changed_lines": 35
+    },
+    "marks": {
+      "errors": 273,
+      "CER": 0.12090345438441098,
+      "word_errors": 182,
+      "WER": 0.3691683569979716,
+      "changed_lines": 0
+    },
+    "joint": {
+      "errors": 349,
+      "CER": 0.1545615589016829,
+      "word_errors": 227,
+      "WER": 0.460446247464503,
+      "changed_lines": 35
+    },
+    "conservative": {
+      "errors": 273,
+      "CER": 0.12090345438441098,
+      "word_errors": 180,
+      "WER": 0.36511156186612576,
+      "changed_lines": 8
+    },
+    "learned": {
+      "errors": 281,
+      "CER": 0.12444641275465013,
+      "word_errors": 188,
+      "WER": 0.3813387423935091,
+      "changed_lines": 12
+    }
+  },
+  "promoted": false
+}

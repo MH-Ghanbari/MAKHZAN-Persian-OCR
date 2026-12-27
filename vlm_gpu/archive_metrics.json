@@ -1,0 +1,888 @@
+{
+  "status": "Recomputed and verified all historical counts from raw predictions; no new model inference.",
+  "gpu_provenance": {
+    "qwen": {
+      "repo": "Qwen/Qwen2.5-VL-3B-Instruct",
+      "revision": "66285546d2b821cf421d4f5eb2576359d3770cd3",
+      "device": "Tesla T4",
+      "dtype": "torch.bfloat16",
+      "n": 100,
+      "torch": "2.14.1+cu130",
+      "transformers": "5.0.0",
+      "peak_allocated_bytes": 7856757760,
+      "seconds_total_excluding_model_load": 373.4244459480001
+    },
+    "churro": {
+      "repo": "stanford-oval/churro-3B",
+      "revision": "ca2150ea465d5a3d67818c50e234b9422619c75d",
+      "device": "Tesla T4",
+      "dtype": "torch.bfloat16",
+      "n": 100,
+      "torch": "2.14.1+cu130",
+      "transformers": "5.0.0",
+      "peak_allocated_bytes": 8408507392,
+      "seconds_total_excluding_model_load": 811.575013897
+    },
+    "lighton": {
+      "repo": "lightonai/LightOnOCR-2-1B",
+      "revision": "be7c41313c30e940fe5571de59e5fabc779e00c8",
+      "device": "Tesla T4",
+      "dtype": "torch.bfloat16",
+      "n": 100,
+      "torch": "2.14.1+cu130",
+      "transformers": "5.0.0",
+      "peak_allocated_bytes": 2423881216,
+      "seconds_total_excluding_model_load": 481.6565117099999
+    }
+  },
+  "dev100": {
+    "scope": "Development only, fixed ID coverage; CER includes spaces and preserves diacritics/ZWNJ.",
+    "manifest_sha256": "b5f4e36a3d3403807b6c71066210e14aee8d22d59706f4edcf84f4188597f309",
+    "reference_sha256": "de87e14bfc89f6ca94284a545e453cb45385fd130cd09adbecf176d87b43ef9e",
+    "prediction_sha256": {
+      "htr_frozen": "12225e04dafb403d57cdc6ae0a15324e390ec192749f04158849ec4907ba0c0f",
+      "qwen": "9df7229b5c84e8117097683ff8bd1da77b69ed607ba952c4d3237f1d9a880636",
+      "churro": "79bc7288d68c819614276a11c4298499b302fe39107b5edc12eb7e7723229db8",
+      "lighton": "7fd57001f75e64d0738f8c05cf359ba4019493b138869816d60b42b598f35db8"
+    },
+    "subsets": {
+      "all": {
+        "htr_frozen": {
+          "n": 100,
+          "chars": 5628,
+          "words": 1214,
+          "errors": 1580,
+          "word_errors": 881,
+          "CER": 0.28073916133617627,
+          "WER": 0.7257001647446458,
+          "strict_NFC": {
+            "n": 100,
+            "chars": 5686,
+            "words": 1214,
+            "errors": 1772,
+            "word_errors": 937,
+            "CER": 0.31164263102356665,
+            "WER": 0.771828665568369
+          },
+          "groups": 10,
+          "empty": 0,
+          "truncated": null,
+          "median_prediction_reference_length_ratio": 0.9010756192959584,
+          "wins_ties_losses": [
+            0,
+            100,
+            0
+          ]
+        },
+        "qwen": {
+          "n": 100,
+          "chars": 5628,
+          "words": 1214,
+          "errors": 3071,
+          "word_errors": 1070,
+          "CER": 0.5456645344705047,
+          "WER": 0.8813838550247117,
+          "strict_NFC": {
+            "n": 100,
+            "chars": 5686,
+            "words": 1214,
+            "errors": 3247,
+            "word_errors": 1096,
+            "CER": 0.5710517059444249,
+            "WER": 0.9028006589785832
+          },
+          "groups": 10,
+          "empty": 0,
+          "truncated": 1,
+          "median_prediction_reference_length_ratio": 0.9737654320987654,
+          "wins_ties_losses": [
+            6,
+            3,
+            91
+          ]
+        },
+        "churro": {
+          "n": 100,
+          "chars": 5628,
+          "words": 1214,
+          "errors": 9028,
+          "word_errors": 2326,
+          "CER": 1.6041222459132907,
+          "WER": 1.9159802306425042,
+          "strict_NFC": {
+            "n": 100,
+            "chars": 5686,
+            "words": 1214,
+            "errors": 9199,
+            "word_errors": 2376,
+            "CER": 1.6178332747098136,
+            "WER": 1.957166392092257
+          },
+          "groups": 10,
+          "empty": 0,
+          "truncated": 9,
+          "median_prediction_reference_length_ratio": 1.048780487804878,
+          "wins_ties_losses": [
+            33,
+            9,
+            58
+          ]
+        },
+        "lighton": {
+          "n": 100,
+          "chars": 5628,
+          "words": 1214,
+          "errors": 8807,
+          "word_errors": 1902,
+          "CER": 1.5648542999289268,
+          "WER": 1.5667215815485998,
+          "strict_NFC": {
+            "n": 100,
+            "chars": 5686,
+            "words": 1214,
+            "errors": 9243,
+            "word_errors": 1909,
+            "CER": 1.6255715793176222,
+            "WER": 1.5724876441515652
+          },
+          "groups": 10,
+          "empty": 0,
+          "truncated": 7,
+          "median_prediction_reference_length_ratio": 1.1094497607655502,
+          "wins_ties_losses": [
+            1,
+            0,
+            99
+          ]
+        },
+        "reference_oracle_diagnostic_only": {
+          "n": 100,
+          "chars": 5628,
+          "words": 1214,
+          "errors": 1401,
+          "word_errors": 785,
+          "CER": 0.24893390191897655,
+          "WER": 0.6466227347611203
+        }
+      },
+      "naskh": {
+        "htr_frozen": {
+          "n": 20,
+          "chars": 1643,
+          "words": 358,
+          "errors": 427,
+          "word_errors": 251,
+          "CER": 0.2598904443091905,
+          "WER": 0.7011173184357542,
+          "strict_NFC": {
+            "n": 20,
+            "chars": 1643,
+            "words": 358,
+            "errors": 436,
+            "word_errors": 254,
+            "CER": 0.26536822884966527,
+            "WER": 0.7094972067039106
+          },
+          "groups": 2,
+          "empty": 0,
+          "truncated": null,
+          "median_prediction_reference_length_ratio": 0.9066101152368757,
+          "wins_ties_losses": [
+            0,
+            20,
+            0
+          ]
+        },
+        "qwen": {
+          "n": 20,
+          "chars": 1643,
+          "words": 358,
+          "errors": 658,
+          "word_errors": 288,
+          "CER": 0.40048691418137555,
+          "WER": 0.8044692737430168,
+          "strict_NFC": {
+            "n": 20,
+            "chars": 1643,
+            "words": 358,
+            "errors": 681,
+            "word_errors": 291,
+            "CER": 0.4144856968959221,
+            "WER": 0.8128491620111732
+          },
+          "groups": 2,
+          "empty": 0,
+          "truncated": 0,
+          "median_prediction_reference_length_ratio": 0.9610323886639676,
+          "wins_ties_losses": [
+            2,
+            1,
+            17
+          ]
+        },
+        "churro": {
+          "n": 20,
+          "chars": 1643,
+          "words": 358,
+          "errors": 2001,
+          "word_errors": 501,
+          "CER": 1.2178940961655509,
+          "WER": 1.399441340782123,
+          "strict_NFC": {
+            "n": 20,
+            "chars": 1643,
+            "words": 358,
+            "errors": 2016,
+            "word_errors": 508,
+            "CER": 1.2270237370663422,
+            "WER": 1.4189944134078212
+          },
+          "groups": 2,
+          "empty": 0,
+          "truncated": 2,
+          "median_prediction_reference_length_ratio": 1.0355141496217428,
+          "wins_ties_losses": [
+            11,
+            2,
+            7
+          ]
+        },
+        "lighton": {
+          "n": 20,
+          "chars": 1643,
+          "words": 358,
+          "errors": 1262,
+          "word_errors": 321,
+          "CER": 0.7681071211199026,
+          "WER": 0.8966480446927374,
+          "strict_NFC": {
+            "n": 20,
+            "chars": 1643,
+            "words": 358,
+            "errors": 1296,
+            "word_errors": 321,
+            "CER": 0.7888009738283628,
+            "WER": 0.8966480446927374
+          },
+          "groups": 2,
+          "empty": 0,
+          "truncated": 1,
+          "median_prediction_reference_length_ratio": 0.9284381280505312,
+          "wins_ties_losses": [
+            1,
+            0,
+            19
+          ]
+        },
+        "reference_oracle_diagnostic_only": {
+          "n": 20,
+          "chars": 1643,
+          "words": 358,
+          "errors": 366,
+          "word_errors": 204,
+          "CER": 0.22276323797930614,
+          "WER": 0.5698324022346368
+        }
+      },
+      "nastaliq": {
+        "htr_frozen": {
+          "n": 60,
+          "chars": 3094,
+          "words": 673,
+          "errors": 967,
+          "word_errors": 496,
+          "CER": 0.3125404007756949,
+          "WER": 0.736998514115899,
+          "strict_NFC": {
+            "n": 60,
+            "chars": 3152,
+            "words": 673,
+            "errors": 1085,
+            "word_errors": 517,
+            "CER": 0.3442258883248731,
+            "WER": 0.7682020802377415
+          },
+          "groups": 7,
+          "empty": 0,
+          "truncated": null,
+          "median_prediction_reference_length_ratio": 0.8786764705882353,
+          "wins_ties_losses": [
+            0,
+            60,
+            0
+          ]
+        },
+        "qwen": {
+          "n": 60,
+          "chars": 3094,
+          "words": 673,
+          "errors": 2082,
+          "word_errors": 628,
+          "CER": 0.6729153199741436,
+          "WER": 0.9331352154531947,
+          "strict_NFC": {
+            "n": 60,
+            "chars": 3152,
+            "words": 673,
+            "errors": 2177,
+            "word_errors": 631,
+            "CER": 0.6906725888324873,
+            "WER": 0.937592867756315
+          },
+          "groups": 7,
+          "empty": 0,
+          "truncated": 1,
+          "median_prediction_reference_length_ratio": 0.9668498168498169,
+          "wins_ties_losses": [
+            3,
+            1,
+            56
+          ]
+        },
+        "churro": {
+          "n": 60,
+          "chars": 3094,
+          "words": 673,
+          "errors": 5990,
+          "word_errors": 1543,
+          "CER": 1.936005171299289,
+          "WER": 2.2927191679049033,
+          "strict_NFC": {
+            "n": 60,
+            "chars": 3152,
+            "words": 673,
+            "errors": 6082,
+            "word_errors": 1557,
+            "CER": 1.9295685279187818,
+            "WER": 2.3135215453194653
+          },
+          "groups": 7,
+          "empty": 0,
+          "truncated": 6,
+          "median_prediction_reference_length_ratio": 1.0370497427101202,
+          "wins_ties_losses": [
+            15,
+            5,
+            40
+          ]
+        },
+        "lighton": {
+          "n": 60,
+          "chars": 3094,
+          "words": 673,
+          "errors": 6817,
+          "word_errors": 1368,
+          "CER": 2.2032967032967035,
+          "WER": 2.0326894502228825,
+          "strict_NFC": {
+            "n": 60,
+            "chars": 3152,
+            "words": 673,
+            "errors": 7148,
+            "word_errors": 1369,
+            "CER": 2.267766497461929,
+            "WER": 2.0341753343239226
+          },
+          "groups": 7,
+          "empty": 0,
+          "truncated": 5,
+          "median_prediction_reference_length_ratio": 1.2971311475409837,
+          "wins_ties_losses": [
+            0,
+            0,
+            60
+          ]
+        },
+        "reference_oracle_diagnostic_only": {
+          "n": 60,
+          "chars": 3094,
+          "words": 673,
+          "errors": 874,
+          "word_errors": 461,
+          "CER": 0.28248222365869424,
+          "WER": 0.6849925705794948
+        }
+      },
+      "taliq": {
+        "htr_frozen": {
+          "n": 20,
+          "chars": 891,
+          "words": 183,
+          "errors": 186,
+          "word_errors": 134,
+          "CER": 0.20875420875420875,
+          "WER": 0.73224043715847,
+          "strict_NFC": {
+            "n": 20,
+            "chars": 891,
+            "words": 183,
+            "errors": 251,
+            "word_errors": 166,
+            "CER": 0.28170594837261503,
+            "WER": 0.907103825136612
+          },
+          "groups": 1,
+          "empty": 0,
+          "truncated": null,
+          "median_prediction_reference_length_ratio": 0.974937343358396,
+          "wins_ties_losses": [
+            0,
+            20,
+            0
+          ]
+        },
+        "qwen": {
+          "n": 20,
+          "chars": 891,
+          "words": 183,
+          "errors": 331,
+          "word_errors": 154,
+          "CER": 0.37149270482603813,
+          "WER": 0.8415300546448088,
+          "strict_NFC": {
+            "n": 20,
+            "chars": 891,
+            "words": 183,
+            "errors": 389,
+            "word_errors": 174,
+            "CER": 0.43658810325476993,
+            "WER": 0.9508196721311475
+          },
+          "groups": 1,
+          "empty": 0,
+          "truncated": 0,
+          "median_prediction_reference_length_ratio": 1.0,
+          "wins_ties_losses": [
+            1,
+            1,
+            18
+          ]
+        },
+        "churro": {
+          "n": 20,
+          "chars": 891,
+          "words": 183,
+          "errors": 1037,
+          "word_errors": 282,
+          "CER": 1.1638608305274971,
+          "WER": 1.540983606557377,
+          "strict_NFC": {
+            "n": 20,
+            "chars": 891,
+            "words": 183,
+            "errors": 1101,
+            "word_errors": 311,
+            "CER": 1.2356902356902357,
+            "WER": 1.6994535519125684
+          },
+          "groups": 1,
+          "empty": 0,
+          "truncated": 1,
+          "median_prediction_reference_length_ratio": 1.0679892141756548,
+          "wins_ties_losses": [
+            7,
+            2,
+            11
+          ]
+        },
+        "lighton": {
+          "n": 20,
+          "chars": 891,
+          "words": 183,
+          "errors": 728,
+          "word_errors": 213,
+          "CER": 0.8170594837261503,
+          "WER": 1.1639344262295082,
+          "strict_NFC": {
+            "n": 20,
+            "chars": 891,
+            "words": 183,
+            "errors": 799,
+            "word_errors": 219,
+            "CER": 0.8967452300785634,
+            "WER": 1.1967213114754098
+          },
+          "groups": 1,
+          "empty": 0,
+          "truncated": 1,
+          "median_prediction_reference_length_ratio": 1.0883458646616542,
+          "wins_ties_losses": [
+            0,
+            0,
+            20
+          ]
+        },
+        "reference_oracle_diagnostic_only": {
+          "n": 20,
+          "chars": 891,
+          "words": 183,
+          "errors": 161,
+          "word_errors": 120,
+          "CER": 0.18069584736251404,
+          "WER": 0.6557377049180327
+        }
+      }
+    }
+  },
+  "dev43": {
+    "scope": "Development only, fixed ID coverage; CER includes spaces and preserves diacritics/ZWNJ.",
+    "manifest_sha256": "b5f4e36a3d3403807b6c71066210e14aee8d22d59706f4edcf84f4188597f309",
+    "reference_sha256": "de87e14bfc89f6ca94284a545e453cb45385fd130cd09adbecf176d87b43ef9e",
+    "prediction_sha256": {
+      "cpu_anchor_v122": "ec29dfe56c953ad03f45115c6f365fc7f5936912561e1c850e31e59256c69866",
+      "cpu_lexical": "31c3d9f6363237a7dccc36461d2b146a0609ca2584654d42c5819e1f99134ae9",
+      "cpu_agreement": "5e9a6e76ade25b24727688106164a53abebdaea12e05c463de45788d76dc51d3",
+      "qwen": "9df7229b5c84e8117097683ff8bd1da77b69ed607ba952c4d3237f1d9a880636",
+      "churro": "79bc7288d68c819614276a11c4298499b302fe39107b5edc12eb7e7723229db8",
+      "lighton": "7fd57001f75e64d0738f8c05cf359ba4019493b138869816d60b42b598f35db8"
+    },
+    "subsets": {
+      "all": {
+        "cpu_anchor_v122": {
+          "n": 43,
+          "chars": 2258,
+          "words": 493,
+          "errors": 294,
+          "word_errors": 198,
+          "CER": 0.13020372010628875,
+          "WER": 0.40162271805273836,
+          "strict_NFC": {
+            "n": 43,
+            "chars": 2296,
+            "words": 493,
+            "errors": 383,
+            "word_errors": 230,
+            "CER": 0.16681184668989546,
+            "WER": 0.4665314401622718
+          },
+          "groups": 5,
+          "empty": 0,
+          "truncated": null,
+          "median_prediction_reference_length_ratio": 0.96875,
+          "wins_ties_losses": [
+            2,
+            23,
+            18
+          ]
+        },
+        "cpu_lexical": {
+          "n": 43,
+          "chars": 2258,
+          "words": 493,
+          "errors": 273,
+          "word_errors": 182,
+          "CER": 0.12090345438441098,
+          "WER": 0.3691683569979716,
+          "strict_NFC": {
+            "n": 43,
+            "chars": 2296,
+            "words": 493,
+            "errors": 363,
+            "word_errors": 216,
+            "CER": 0.15810104529616725,
+            "WER": 0.4381338742393509
+          },
+          "groups": 5,
+          "empty": 0,
+          "truncated": null,
+          "median_prediction_reference_length_ratio": 0.96875,
+          "wins_ties_losses": [
+            0,
+            42,
+            1
+          ]
+        },
+        "cpu_agreement": {
+          "n": 43,
+          "chars": 2258,
+          "words": 493,
+          "errors": 272,
+          "word_errors": 181,
+          "CER": 0.1204605845881311,
+          "WER": 0.3671399594320487,
+          "strict_NFC": {
+            "n": 43,
+            "chars": 2296,
+            "words": 493,
+            "errors": 363,
+            "word_errors": 216,
+            "CER": 0.15810104529616725,
+            "WER": 0.4381338742393509
+          },
+          "groups": 5,
+          "empty": 0,
+          "truncated": null,
+          "median_prediction_reference_length_ratio": 0.96875,
+          "wins_ties_losses": [
+            0,
+            43,
+            0
+          ]
+        },
+        "qwen": {
+          "n": 43,
+          "chars": 2258,
+          "words": 493,
+          "errors": 1585,
+          "word_errors": 461,
+          "CER": 0.7019486271036315,
+          "WER": 0.9350912778904665,
+          "strict_NFC": {
+            "n": 43,
+            "chars": 2296,
+            "words": 493,
+            "errors": 1647,
+            "word_errors": 464,
+            "CER": 0.7173344947735192,
+            "WER": 0.9411764705882353
+          },
+          "groups": 5,
+          "empty": 0,
+          "truncated": 1,
+          "median_prediction_reference_length_ratio": 0.9534883720930233,
+          "wins_ties_losses": [
+            0,
+            0,
+            43
+          ]
+        },
+        "churro": {
+          "n": 43,
+          "chars": 2258,
+          "words": 493,
+          "errors": 3970,
+          "word_errors": 1007,
+          "CER": 1.758193091231178,
+          "WER": 2.0425963488843815,
+          "strict_NFC": {
+            "n": 43,
+            "chars": 2296,
+            "words": 493,
+            "errors": 4044,
+            "word_errors": 1020,
+            "CER": 1.7613240418118468,
+            "WER": 2.0689655172413794
+          },
+          "groups": 5,
+          "empty": 0,
+          "truncated": 4,
+          "median_prediction_reference_length_ratio": 1.0303030303030303,
+          "wins_ties_losses": [
+            0,
+            0,
+            43
+          ]
+        },
+        "lighton": {
+          "n": 43,
+          "chars": 2258,
+          "words": 493,
+          "errors": 5471,
+          "word_errors": 950,
+          "CER": 2.4229406554472983,
+          "WER": 1.9269776876267748,
+          "strict_NFC": {
+            "n": 43,
+            "chars": 2296,
+            "words": 493,
+            "errors": 5770,
+            "word_errors": 951,
+            "CER": 2.5130662020905925,
+            "WER": 1.9290060851926978
+          },
+          "groups": 5,
+          "empty": 0,
+          "truncated": 4,
+          "median_prediction_reference_length_ratio": 1.3928571428571428,
+          "wins_ties_losses": [
+            0,
+            0,
+            43
+          ]
+        },
+        "reference_oracle_diagnostic_only": {
+          "n": 43,
+          "chars": 2258,
+          "words": 493,
+          "errors": 270,
+          "word_errors": 179,
+          "CER": 0.1195748449955713,
+          "WER": 0.3630831643002028
+        }
+      },
+      "nastaliq": {
+        "cpu_anchor_v122": {
+          "n": 43,
+          "chars": 2258,
+          "words": 493,
+          "errors": 294,
+          "word_errors": 198,
+          "CER": 0.13020372010628875,
+          "WER": 0.40162271805273836,
+          "strict_NFC": {
+            "n": 43,
+            "chars": 2296,
+            "words": 493,
+            "errors": 383,
+            "word_errors": 230,
+            "CER": 0.16681184668989546,
+            "WER": 0.4665314401622718
+          },
+          "groups": 5,
+          "empty": 0,
+          "truncated": null,
+          "median_prediction_reference_length_ratio": 0.96875,
+          "wins_ties_losses": [
+            2,
+            23,
+            18
+          ]
+        },
+        "cpu_lexical": {
+          "n": 43,
+          "chars": 2258,
+          "words": 493,
+          "errors": 273,
+          "word_errors": 182,
+          "CER": 0.12090345438441098,
+          "WER": 0.3691683569979716,
+          "strict_NFC": {
+            "n": 43,
+            "chars": 2296,
+            "words": 493,
+            "errors": 363,
+            "word_errors": 216,
+            "CER": 0.15810104529616725,
+            "WER": 0.4381338742393509
+          },
+          "groups": 5,
+          "empty": 0,
+          "truncated": null,
+          "median_prediction_reference_length_ratio": 0.96875,
+          "wins_ties_losses": [
+            0,
+            42,
+            1
+          ]
+        },
+        "cpu_agreement": {
+          "n": 43,
+          "chars": 2258,
+          "words": 493,
+          "errors": 272,
+          "word_errors": 181,
+          "CER": 0.1204605845881311,
+          "WER": 0.3671399594320487,
+          "strict_NFC": {
+            "n": 43,
+            "chars": 2296,
+            "words": 493,
+            "errors": 363,
+            "word_errors": 216,
+            "CER": 0.15810104529616725,
+            "WER": 0.4381338742393509
+          },
+          "groups": 5,
+          "empty": 0,
+          "truncated": null,
+          "median_prediction_reference_length_ratio": 0.96875,
+          "wins_ties_losses": [
+            0,
+            43,
+            0
+          ]
+        },
+        "qwen": {
+          "n": 43,
+          "chars": 2258,
+          "words": 493,
+          "errors": 1585,
+          "word_errors": 461,
+          "CER": 0.7019486271036315,
+          "WER": 0.9350912778904665,
+          "strict_NFC": {
+            "n": 43,
+            "chars": 2296,
+            "words": 493,
+            "errors": 1647,
+            "word_errors": 464,
+            "CER": 0.7173344947735192,
+            "WER": 0.9411764705882353
+          },
+          "groups": 5,
+          "empty": 0,
+          "truncated": 1,
+          "median_prediction_reference_length_ratio": 0.9534883720930233,
+          "wins_ties_losses": [
+            0,
+            0,
+            43
+          ]
+        },
+        "churro": {
+          "n": 43,
+          "chars": 2258,
+          "words": 493,
+          "errors": 3970,
+          "word_errors": 1007,
+          "CER": 1.758193091231178,
+          "WER": 2.0425963488843815,
+          "strict_NFC": {
+            "n": 43,
+            "chars": 2296,
+            "words": 493,
+            "errors": 4044,
+            "word_errors": 1020,
+            "CER": 1.7613240418118468,
+            "WER": 2.0689655172413794
+          },
+          "groups": 5,
+          "empty": 0,
+          "truncated": 4,
+          "median_prediction_reference_length_ratio": 1.0303030303030303,
+          "wins_ties_losses": [
+            0,
+            0,
+            43
+          ]
+        },
+        "lighton": {
+          "n": 43,
+          "chars": 2258,
+          "words": 493,
+          "errors": 5471,
+          "word_errors": 950,
+          "CER": 2.4229406554472983,
+          "WER": 1.9269776876267748,
+          "strict_NFC": {
+            "n": 43,
+            "chars": 2296,
+            "words": 493,
+            "errors": 5770,
+            "word_errors": 951,
+            "CER": 2.5130662020905925,
+            "WER": 1.9290060851926978
+          },
+          "groups": 5,
+          "empty": 0,
+          "truncated": 4,
+          "median_prediction_reference_length_ratio": 1.3928571428571428,
+          "wins_ties_losses": [
+            0,
+            0,
+            43
+          ]
+        },
+        "reference_oracle_diagnostic_only": {
+          "n": 43,
+          "chars": 2258,
+          "words": 493,
+          "errors": 270,
+          "word_errors": 179,
+          "CER": 0.1195748449955713,
+          "WER": 0.3630831643002028
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "scope": "Previously exposed development corpus; not independent test. Hash, ID, group, page checks only.",
+  "splits": {
+    "fit": {
+      "lines": 740,
+      "groups": 19,
+      "scripts": {
+        "nastaliq": 240,
+        "shikaste": 200,
+        "naskh": 170,
+        "taliq": 130
+      },
+      "manifest_sha256": "e9d326f9f4ec08a04380a03fd1fed56a99cda9c0b5a56575c206c7dd0c9b898b"
+    },
+    "inner": {
+      "lines": 60,
+      "groups": 4,
+      "scripts": {
+        "nastaliq": 60
+      },
+      "manifest_sha256": "c3d4220c174e41f8afe175ab863cfd91e4edb947405f4e7a0fb8b84aea20bc73"
+    },
+    "dev100": {
+      "lines": 100,
+      "groups": 10,
+      "scripts": {
+        "nastaliq": 60,
+        "naskh": 20,
+        "taliq": 20
+      },
+      "manifest_sha256": "b5f4e36a3d3403807b6c71066210e14aee8d22d59706f4edcf84f4188597f309"
+    }
+  },
+  "overlap": {
+    "fit:inner": {
+      "id": 0,
+      "sha256": 0,
+      "group": 0,
+      "page": 0
+    },
+    "fit:dev100": {
+      "id": 0,
+      "sha256": 0,
+      "group": 0,
+      "page": 0
+    },
+    "inner:dev100": {
+      "id": 0,
+      "sha256": 0,
+      "group": 0,
+      "page": 0
+    }
+  }
+}
